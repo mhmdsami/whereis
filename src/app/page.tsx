@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import { BoardText } from "@/components/board-text";
 import { Countdown } from "@/components/countdown";
 import { formatDay, resolveLocale, untilLabel } from "@/lib/format";
 import { activeStop, lastStop, loadState, nextStop, TIME_ZONE_LABEL, today } from "@/lib/state";
@@ -47,7 +48,7 @@ export default async function Page() {
                       current ? "text-foreground" : "text-text-secondary"
                     }`}
                   >
-                    {stop.city}
+                    <BoardText text={stop.city} />
                   </h1>
                   <p className={`mt-2 font-mono text-sm ${current ? "text-text-secondary" : "text-text-tertiary"}`}>
                     {stop.country}
