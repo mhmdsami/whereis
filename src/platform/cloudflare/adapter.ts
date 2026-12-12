@@ -3,7 +3,7 @@ import type { SnapshotStore } from "@/lib/state";
 import type { Env, Platform } from "../types";
 
 const SNAPSHOT_KEY = "https://whereis.sam1.space/__state-snapshot";
-const SNAPSHOT_TTL_SECONDS = 12 * 60 * 60;
+const SNAPSHOT_TTL_SECONDS = 60 * 60;
 
 interface Bindings {
   SITE_URL?: string;

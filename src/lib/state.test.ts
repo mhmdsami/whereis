@@ -230,3 +230,15 @@ test("nextStop is null once the last stop has started", () => {
   assert.equal(nextStop([], at("2028-06-01")), null);
   assert.equal(nextStop(undefined, at("2028-06-01")), null);
 });
+
+test("fetchSiteState refuses to guess a source", async () => {
+  const original = globalThis.fetch;
+  const urls = respondWith(() => Response.json({ stops }));
+
+  try {
+    assert.equal(await fetchSiteState(), null);
+    assert.equal(urls.length, 0);
+  } finally {
+    globalThis.fetch = original;
+  }
+});

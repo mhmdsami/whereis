@@ -3,7 +3,7 @@ import type { SnapshotStore } from "@/lib/state";
 /** Environment the application needs. Adapters read it from their platform. */
 export interface Env {
   siteUrl: string;
-  /** Overrides the default state document. */
+  /** The state document URL. No default: it is set per environment, never committed. */
   stateUrl?: string;
 }
 

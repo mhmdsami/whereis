@@ -23,11 +23,8 @@ export interface Reading {
   fromCache: boolean;
 }
 
-/** A snapshot older than this is treated as no snapshot at all. */
-const MAX_SNAPSHOT_AGE_MS = 12 * 60 * 60 * 1000;
-
-export const DEFAULT_STATE_URL =
-  "https://gist.githubusercontent.com/sm-sami/1a450cdd0cdb863fe52d5b8f69edeead/raw/state.json";
+/** An hour is old enough to cover a CDN blip, short enough that a stale city never hides. */
+const MAX_SNAPSHOT_AGE_MS = 60 * 60 * 1000;
 
 export const TIME_ZONE = "Asia/Kolkata";
 
@@ -130,7 +127,12 @@ export function parseState(value: unknown): SiteState | null {
   return { stops };
 }
 
-export async function fetchSiteState(source = DEFAULT_STATE_URL): Promise<SiteState | null> {
+export async function fetchSiteState(source?: string): Promise<SiteState | null> {
+  if (!source) {
+    console.warn("state unavailable: STATE_URL is not set");
+    return null;
+  }
+
   try {
     const bucket = Math.floor(Date.now() / 60_000);
     const join = source.includes("?") ? "&" : "?";

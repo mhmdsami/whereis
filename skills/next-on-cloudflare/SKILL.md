@@ -12,10 +12,12 @@ This app runs Next 16 on Workers through OpenNext. It does not use vinext.
 1. The application never imports a Cloudflare package. Only `src/platform/cloudflare/` may touch
    `wrangler` or `getCloudflareContext`. `pnpm boundaries` enforces this.
 2. There is no database, no KV and no R2 binding. The last good document lives in the Cache API,
-   reached through the port's `snapshot`. It is best effort and capped at 12 hours. Never treat it
+   reached through the port's `snapshot`. It is best effort and capped at one hour. Never treat it
    as a store of record.
 3. `SITE_URL` is a build input, not only a runtime value.
-4. `STATE_URL` is a runtime input, read through the port. Its default lives in `src/lib/state.ts`.
+4. `STATE_URL` is a runtime input, read through the port. It has no default in the repo. Set it in
+   `.dev.vars` locally and with `wrangler secret put STATE_URL` in the Worker, so the document never
+   appears in source or history.
 5. Deploy from CI.
 
 ## Why OpenNext

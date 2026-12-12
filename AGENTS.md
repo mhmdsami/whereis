@@ -26,14 +26,15 @@ Unknown keys are ignored. Only `stops` is read.
 
 ## Reading the store
 
-- Source: a public gist, overridden by `STATE_URL` through the port. The default lives in
-  `src/lib/state.ts`.
+- Source: `STATE_URL` through the port. There is deliberately no default in the repo, so the
+  document must never be committed. Local value in `.dev.vars`, deployed value in the Worker:
+  `wrangler secret put STATE_URL`.
 - Freshness: `${url}?v=<floor(Date.now() / 60000)>` with `cache: "no-store"`, so an edit lands
   within about a minute without polling.
 - Failure: a network error, a non-2xx response, a timeout, or invalid JSON all resolve to `null`.
   The page must stay honest, not clever.
 - `loadState` keeps the last good document in the platform's snapshot store: a live read when
-  possible, the snapshot when not, nothing when neither. The snapshot is capped at 12 hours.
+  possible, the snapshot when not, nothing when neither. The snapshot is capped at one hour.
 - The page is `force-dynamic` and reads `Accept-Language` for date formatting. It is not cached.
 
 ## The port
