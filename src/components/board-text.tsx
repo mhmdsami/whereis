@@ -27,7 +27,7 @@ export function BoardText({ text }: { text: string }) {
         },
       );
     });
-  }, [text]);
+  }, []);
 
   return (
     <span ref={ref} className="inline-block" style={{ perspective: "600px" }}>
